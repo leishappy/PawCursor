@@ -20,8 +20,8 @@ try {
         $check = Start-Process -FilePath "$out\PawCursor.exe" -ArgumentList '--test' -WindowStyle Hidden -PassThru
         if (!$check.WaitForExit(90000)) { $check.Kill(); throw 'Test timed out' }
         if ($check.ExitCode -ne 0) { throw "Animation or audio test failed ($($check.ExitCode))" }
-        Write-Output 'PASS: 51 gallery choices, legacy import, independent preferences, five-ball wave and companion cues, 3 duet rehearsals at 30/60/120 Hz'
-        Write-Output 'PASS: 800 frames / 12 coats / 16 actions / 3 timed paw hits / 11 embedded cues'
+        Write-Output 'PASS: 52 gallery choices, legacy import, independent preferences, five-ball wave and companion cues, 3 duet rehearsals at 30/60/120 Hz'
+        Write-Output 'PASS: 824 frames / 13 coats / 16 actions / 3 timed paw hits / 11 embedded cues'
         Write-Output 'PASS: live motion at 30, 60 and 120 Hz / short and long chases, turns, wake-up, busy cursor, 12 Studio actions and their sounds, triple swat, mute, gesture switching, pet, 17-click burst, roll and paw placement'
     }
     Get-FileHash "$out\PawCursor.exe"

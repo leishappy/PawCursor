@@ -48,7 +48,7 @@ Press the wheel down for a middle click. If you roll it instead, they’ll roll 
 
 | Companion | Give this a try |
 | --- | --- |
-| **[Cats](docs/studio-cat-en.png)**<br>[12 coats](docs/coats.png) | Click left or right for a one-paw swat, or middle-click for both paws. Stroke the kitten’s head with the pointer and listen for a purr. |
+| **[Cats](docs/studio-cat-en.png)**<br>[12 coats](docs/coats.png) + [Lynx Point](assets/cat12.png) | Click left or right for a one-paw swat, or middle-click for both paws. Stroke the kitten’s head with the pointer and listen for a purr. |
 | **[Bubu](docs/studio-bubu-en.png)**<br>23 looks | Pick the classic orange Bubu. Left-click and watch for the tiny grin on landing. Middle-click to see those starry eyes. |
 | **[Balls](docs/studio-five-en.png)**<br>15 + 1 | Pick one of 15 solo looks or pin all five to a corner. A middle click makes a solo character cheer or sends a wave through the group. |
 | **[Duo](docs/studio-duo-en.png)**<br>Fixed pair | Click **Chase** to watch the Siamese kitten run after the classic orange Bubu. When they settle, right-click for a heart from Bubu and a head tilt from the kitten. |
