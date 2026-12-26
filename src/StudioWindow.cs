@@ -380,8 +380,8 @@ sealed partial class StudioWindow : Form
             if(key==Keys.Left || key==Keys.Right || key==Keys.Up || key==Keys.Down)
             {
                 if(family==3)return true;
-                int columns=family==2?5:4;
-                int total=family==0?12:family==1?23:16;
+                int columns=family==1?4:5;
+                int total=family==0?Cat.CoatCount:family==1?23:16;
                 int offset=key==Keys.Left?-1:key==Keys.Right?1:key==Keys.Up?-columns:columns;
                 int currentIndex=family==0?Selection.Id:Shelf.IndexOf(Selection.Id);
                 int next=(currentIndex+total+offset)%total;
@@ -490,7 +490,7 @@ sealed partial class StudioWindow : Form
         if(tag=="family"){SelectFamily(idx);return;}
         if(tag=="page"){page=idx;Invalidate();return;}
         if(tag=="role"){ChooseId(idx);return;}
-        if(tag=="random"){ChooseId((Selection.Id+random.Next(1,12))%12);return;}
+        if(tag=="random"){ChooseId((Selection.Id+random.Next(1,Cat.CoatCount))%Cat.CoatCount);return;}
         if(tag=="size"){drafts[family].Size=idx;ResetStage();return;}
         if(tag=="place"){places=!places;Invalidate();return;}
         if(tag=="spot")

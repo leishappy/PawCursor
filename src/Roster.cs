@@ -31,7 +31,7 @@ internal struct Partner : IEquatable<Partner>
             if(Math.Abs((long)Pin.X)>1000000||Math.Abs((long)Pin.Y)>1000000)return false;
             switch(Kind)
             {
-                case Cat:return Id>=0&&Id<12;
+                case Cat:return Id>=0&&Id<global::Cat.CoatCount;
                 case Bubu:return Id>=0&&Id<25&&!Shelf.IsExpression(Id);
                 case Balls:return Id>=25&&Id<=40;
                 default:return Id==0;

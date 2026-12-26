@@ -8,7 +8,7 @@ sealed partial class StudioWindow
     void Gallery(Graphics g)
     {
         string[] names=words.Families;
-        string[] suffix={"   12","   23","   15 + 1",""};
+        string[] suffix={"   "+Cat.CoatCount,"   23","   15 + 1",""};
         for(int i=0;i<4;i++)
         {
             var tab=R(Rx+i*139,138,132,33);
@@ -42,7 +42,8 @@ sealed partial class StudioWindow
                 Write(g,(page+1)+"  /  2",R(Rx+454,182,60,27),12.5f,muted,true);
                 Btn(g,R(Rx+517,181,32,29),"›","page",1,page==1,17);
             }
-            Grid(g,4,family==1 && page==1?11:12,page*12,222,108,9);
+            if(family==0)Grid(g,5,Cat.CoatCount,0,222,108,9);
+            else Grid(g,4,page==1?11:12,page*12,222,108,9);
         }
         Divider(g,Rx,579,Rx+Rw);
         Write(g,words.Label,R(Rx,589,54,38),13,muted,true,true);

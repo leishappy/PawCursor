@@ -11,7 +11,7 @@ sealed partial class StudioWindow
 {
     Color paper,panel,muted,line,peach,accent,accentInk,ink,soft,green,warning;
     readonly Dictionary<int,Font> fonts=new Dictionary<int,Font>();
-    readonly Bitmap[] heads=new Bitmap[12];
+    readonly Bitmap[] heads=new Bitmap[Cat.CoatCount];
     readonly StringFormat centered=new StringFormat(StringFormatFlags.NoWrap) { Alignment=StringAlignment.Center, LineAlignment=StringAlignment.Center, Trimming=StringTrimming.EllipsisCharacter };
     readonly StringFormat start=new StringFormat(StringFormatFlags.NoWrap) { Alignment=StringAlignment.Near, LineAlignment=StringAlignment.Center, Trimming=StringTrimming.EllipsisCharacter };
     bool recording;

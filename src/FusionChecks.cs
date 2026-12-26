@@ -11,7 +11,7 @@ internal static class FusionChecks
     public static List<Partner> Gallery()
     {
         var all=new List<Partner>();
-        for(int id=0;id<12;id++) all.Add(Partner.New(0,id));
+        for(int id=0;id<Cat.CoatCount;id++) all.Add(Partner.New(0,id));
         for(int i=0;i<23;i++) all.Add(Partner.New(1,Shelf.IdAt(false,i)));
         for(int i=0;i<16;i++) all.Add(Partner.New(2,Shelf.IdAt(true,i)));
         return all;
@@ -19,7 +19,9 @@ internal static class FusionChecks
     public static void Verify()
     {
         var list=Gallery();
-        Check(list.Count==51,"gallery size");
+        Check(list.Count==52,"gallery size");
+        Check(Partner.New(Partner.Cat,Cat.Lynx).Valid && !Partner.New(Partner.Cat,Cat.CoatCount).Valid,"coat bounds");
+        Check(Partner.New(Partner.Pair,0).Coat==6,"original Siamese in Duo");
         var db=new Roster();
         var copy=new Roster();
         var unique=new HashSet<string>();
