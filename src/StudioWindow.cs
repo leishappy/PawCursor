@@ -29,6 +29,7 @@ sealed partial class StudioWindow : Form
         public Roster Book;
         public bool Legacy, HasKey=true, Saved=true, ArtReady=true, PrivacyReady=true;
         public bool HasPause=true, StudioKey=true, MiddleKey, Reduce, Fullscreen=true;
+        public FrameLimit Limit;
         public int PauseKey=1;
         public int PointerPolicy;
         public bool KeepClear=true;
@@ -219,6 +220,7 @@ sealed partial class StudioWindow : Form
     void RetireStudio(bool exiting)
     {
         if(painting){releasePending=true;return;}
+        dragHz=0;
         pinAt=0;
         stageReset=true;
         zones.Clear();
@@ -532,6 +534,12 @@ sealed partial class StudioWindow : Form
     }
     protected override bool ProcessCmdKey(ref Message message,Keys key)
     {
+        if(dragHz!=0)
+        {
+            if(key==Keys.Escape)EndRateDrag(false);
+            return true;
+        }
+        if(CanFocusZone(focus) && zones[focus].Tag=="frameRate" && RateKey(key))return true;
         if(Trying)
         {
             if(key==Keys.Escape || key==Keys.Enter || key==Keys.Space){EndTry();return true;}
@@ -611,6 +619,7 @@ sealed partial class StudioWindow : Form
     protected override void OnMouseMove(MouseEventArgs e)
     {
         base.OnMouseMove(e);
+        if(dragHz!=0){PreviewRate(e.X);return;}
         string tag; int index;
         FindZone(e.Location,out tag,out index);
         inside=tag=="stage";
@@ -630,6 +639,11 @@ sealed partial class StudioWindow : Form
     protected override void OnMouseWheel(MouseEventArgs e)
     {
         string tag; int id; FindZone(e.Location,out tag,out id);
+        if(tag=="frameRate")
+        {
+            if(dragHz==0 && e.Delta!=0)ChangeRate(current.Limit.Hz+Math.Sign(e.Delta));
+            return;
+        }
         if(tag=="stage")
         {
             if(family==0)DoCat(7);
@@ -659,6 +673,14 @@ sealed partial class StudioWindow : Form
             places=false;pinAt=0;
             pressedTag="";Invalidate();return;
         }
+        if(pressedTag=="frameRate" && e.Button==MouseButtons.Left)
+        {
+            focus=zones.FindIndex(z=>z.Tag=="frameRate");
+            pressedTag="";
+            Capture=true;
+            PreviewRate(e.X);
+            return;
+        }
         if(pressedTag=="stage")
         {
             if((ModifierKeys&Keys.Alt)!=0 && e.Button==MouseButtons.Middle)return;
@@ -676,6 +698,12 @@ sealed partial class StudioWindow : Form
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
+        if(dragHz!=0 && e.Button==MouseButtons.Left)
+        {
+            PreviewRate(e.X);
+            EndRateDrag(true);
+            return;
+        }
         string tag; int idx;
         if(e.Button!=MouseButtons.Left || !FindZone(e.Location,out tag,out idx) || tag!=pressedTag || idx!=pressedId)return;
         pressedTag="";
@@ -709,6 +737,8 @@ sealed partial class StudioWindow : Form
             else Badge(current.Paused?words.Paused:Book.Muted?words.MutedAll:words.SilentGroup,1.7);
             return;
         }
+        if(tag=="frameAuto"){ChangeRate(current.Limit.Hz,current.Limit.Enabled);return;}
+        if(tag=="frameRate" || tag=="rateStep"){ChangeRate(current.Limit.Hz+idx);return;}
         if(tag=="keepClear" || tag=="dragGuard" || tag=="overText" || tag=="markClick" ||
             tag=="distance" || tag=="findSpace" || tag=="reduce" || tag=="fullscreen" || tag=="pauseKey" || tag=="middleKey" || tag=="studioKey")
         {if(ComfortChanged!=null)ComfortChanged(tag,idx);return;}

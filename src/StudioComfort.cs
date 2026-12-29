@@ -140,6 +140,15 @@ sealed partial class StudioWindow
             owner.zones[index].Index==zone.Index && owner.zones[index].Tag==zone.Tag;}}
         public override AccessibleObject Parent {get{return owner.AccessibilityObject;}}
         public override string Name {get{return zone.Label;} set{}}
+        public override string Value
+        {
+            get {return zone.Tag=="frameRate" ? owner.DisplayHz.ToString() : base.Value;}
+            set
+            {
+                int rate;
+                if(Valid && zone.Tag=="frameRate" && int.TryParse(value,out rate))owner.ChangeRate(rate);
+            }
+        }
         public override Rectangle Bounds {get{return Valid?owner.ScreenZone(index):Rectangle.Empty;}}
         public override AccessibleRole Role
         {
@@ -150,7 +159,8 @@ sealed partial class StudioWindow
                     case "tab": case "family": case "preferences":return AccessibleRole.PageTab;
                     case "overText":case "vol":case "lang":case "role":case "spot":case "size":case "pauseKey":case "cursor":return AccessibleRole.RadioButton;
                     case "keepClear":case "dragGuard":case "markClick":case "findSpace":
-                    case "fullscreen":case "reduce":case "middleKey":case "studioKey":case "captureHide":case "bodyOutline":
+                    case "frameRate":return AccessibleRole.Slider;
+                    case "fullscreen":case "reduce":case "frameAuto":case "middleKey":case "studioKey":case "captureHide":case "bodyOutline":
                     case "yarn":case "laserTrail":case "toyReaction":return AccessibleRole.CheckButton;
                     default:return AccessibleRole.PushButton;
                 }

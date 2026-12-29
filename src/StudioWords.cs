@@ -53,6 +53,11 @@ internal sealed class Words
     public string Focus {get{return T("专注与快捷键|專注與快捷鍵|Focus & shortcuts|集中とショートカット|집중 및 단축키");}}
     public string Basics {get{return T("声音与通用|聲音與一般|Sound & general|サウンドと一般|소리 및 일반");}}
     public string Reduce {get{return T("减少动作，安静陪伴|減少動作，安靜陪伴|Reduce motion and quiet desktop reactions|動きを減らして静かに過ごす|움직임과 소리 줄이기");}}
+    public string FrameRate {get{return T("桌面动画帧率上限|桌面動畫幀率上限|Desktop animation frame limit|デスクトップアニメの上限|데스크톱 애니메이션 프레임 제한");}}
+    public string RateAutoHint {get{return T("正在自动调节，拖动滑条可手动限帧|正在自動調節，拖曳滑桿可手動限幀|Automatic · Drag to set a limit|自動調整中 · ドラッグして上限を設定|자동 조절 중 · 드래그하여 제한 설정");}}
+    public string RateAuto {get{return T("自动|自動|Auto|自動|자동");}}
+    public string RateHint {get{return T("较高帧率会增加 CPU 占用|較高幀率會增加 CPU 使用量|Higher rates use more CPU|高いほど CPU 負荷が増えます|높을수록 CPU 사용량이 늘어납니다");}}
+    public string RateReduced {get{return T("减少动作时，实际帧率可能更低|減少動作時，實際幀率可能更低|Reduce motion may lower the actual rate|動きを減らすと実際のレートが下がります|움직임 줄이기 사용 시 실제 속도가 낮아질 수 있어요");}}
     public string Fullscreen {get{return T("全屏时自动收起|全螢幕時自動收起|Hide automatically in full screen|フルスクリーン時は自動で隠す|전체 화면에서 자동으로 숨기기");}}
     public string HotkeyOpen {get{return T("Alt + P  打开或收起控制台|Alt + P  開啟或收起控制台|Alt + P  Toggle Studio|Alt + P  パネルを開閉|Alt + P  설정 창 열기 및 닫기");}}
     public string Middle {get{return T("Alt + 鼠标中键  打开或收起控制台|Alt + 滑鼠中鍵  開啟或收起控制台|Alt + middle click  Toggle Studio|Alt + 中クリック  パネルを開閉|Alt + 가운데 클릭  설정 창 열기 및 닫기");}}

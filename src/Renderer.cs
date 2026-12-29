@@ -18,7 +18,7 @@ partial class DesktopCat
         }
     }
 
-    Pose Render(Input input)
+    Pose Render(Input input, bool paint=true)
     {
         float unit = scale * dpi;
         var frame = new FrameInput
@@ -48,20 +48,21 @@ partial class DesktopCat
         if(test){frame.animal=coat;kitten.Step(frame);}
         else guide.Cat(kitten,DesktopRole,area,dpi,frame);
 
-        Point origin=PaintCat(kitten.x,kitten.y,unit,test?coat:DesktopRole.Id,kitten.pose,input.time);
-        if(!test)guide.Mark(bmpGraphics,area.X+origin.X,area.Y+origin.Y);
-        float drawX=(float)(kitten.x-origin.X), drawY=(float)(kitten.y-origin.Y);
         var pose = new Pose
         {
-            origin = new Point(area.X + origin.X, area.Y + origin.Y),
             state = kitten.state,
             hit = kitten.hit,
             voice = kitten.voice,
             motionCue = kitten.motionCue
         };
+        if(!paint)return pose;
+        Point origin=PaintCat(kitten.x,kitten.y,unit,test?coat:DesktopRole.Id,kitten.pose,input.time);
+        if(!test)guide.Mark(bmpGraphics,area.X+origin.X,area.Y+origin.Y);
+        pose.origin=new Point(area.X+origin.X, area.Y+origin.Y);
 
         if (kitten.ball)
         {
+            float drawX=(float)(kitten.x-origin.X), drawY=(float)(kitten.y-origin.Y);
             V grip = model.Grip;
             pose.ball = new PointF(drawX + (float)(grip.x * unit), drawY + (float)((grip.y + 6) * unit));
         }
